@@ -4,14 +4,18 @@ import sharp from 'sharp';
 import { IImageProcessor } from '../../interfaces/image-processor.interface';
 
 @Injectable()
-export class ConvertProcessor implements IImageProcessor {
+export class ConvertProcessor
+  implements IImageProcessor
+{
   readonly type = 'convert';
 
   async process(
     buffer: Buffer,
-    options: Record<string, any>,
+    options: Record<string, unknown>,
   ): Promise<Buffer> {
-    switch (options.format) {
+    const format = options.format as string;
+
+    switch (format) {
       case 'png':
         return sharp(buffer).png().toBuffer();
 
@@ -20,13 +24,8 @@ export class ConvertProcessor implements IImageProcessor {
 
       case 'jpeg':
       case 'jpg':
-        return sharp(buffer).jpeg().toBuffer();
-
-      case 'avif':
-        return sharp(buffer).avif().toBuffer();
-
       default:
-        throw new Error(`Unsupported format: ${options.format}`);
+        return sharp(buffer).jpeg().toBuffer();
     }
   }
 }

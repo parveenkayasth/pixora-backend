@@ -1,4 +1,7 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+} from '@nestjs/common';
 
 import { ProcessorFactory } from '../processors/processor.factory';
 import { ImageOperationDto } from '../dto/process-image.dto';
@@ -28,7 +31,7 @@ export class ImageProcessingService {
 
       output = await processor.process(
         output,
-        operation,
+        operation.options ?? {},
       );
     }
 

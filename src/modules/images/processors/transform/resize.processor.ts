@@ -9,12 +9,12 @@ export class ResizeProcessor implements IImageProcessor {
 
   async process(
     buffer: Buffer,
-    options: Record<string, any>,
+    options: Record<string, unknown>,
   ): Promise<Buffer> {
     return sharp(buffer)
       .resize({
-        width: options.width,
-        height: options.height,
+        width: options.width as number,
+        height: options.height as number,
         fit: 'inside',
         withoutEnlargement: true,
       })

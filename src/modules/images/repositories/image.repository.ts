@@ -12,19 +12,18 @@ export class ImageRepository {
   ) {}
 
   async create(
-    payload: Partial<Image>,
+    image: Partial<Image>,
   ): Promise<ImageDocument> {
-    return this.imageModel.create(payload);
+    return this.imageModel.create(image);
   }
 
   async findById(
     id: string,
-): Promise<ImageDocument | null> {
-
+  ): Promise<ImageDocument | null> {
     return this.imageModel
-        .findById(id)
-        .exec();
-}
+      .findById(id)
+      .exec();
+  }
 
   async findAll(): Promise<ImageDocument[]> {
     return this.imageModel

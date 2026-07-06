@@ -9,14 +9,14 @@ export class CropProcessor implements IImageProcessor {
 
   async process(
     buffer: Buffer,
-    options: Record<string, any>,
+    options: Record<string, unknown>,
   ): Promise<Buffer> {
     return sharp(buffer)
       .extract({
-        left: options.left,
-        top: options.top,
-        width: options.width,
-        height: options.height,
+        left: options.left as number,
+        top: options.top as number,
+        width: options.width as number,
+        height: options.height as number,
       })
       .toBuffer();
   }

@@ -99,6 +99,5 @@ export class Job {
 
 export const JobSchema = SchemaFactory.createForClass(Job);
 
-JobSchema.index({ status: 1 });
+
 JobSchema.index({ userId: 1, createdAt: -1 });
-JobSchema.index({ originalImageId: 1 });
