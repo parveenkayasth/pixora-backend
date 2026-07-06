@@ -50,6 +50,6 @@ export class RefreshToken {
 export const RefreshTokenSchema =
   SchemaFactory.createForClass(RefreshToken);
 
-RefreshTokenSchema.index({ userId: 1 });
-RefreshTokenSchema.index({ token: 1 });
+
+
 RefreshTokenSchema.index({ expiresAt: 1 });

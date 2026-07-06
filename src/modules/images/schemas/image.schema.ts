@@ -21,6 +21,7 @@ export class Image {
   parentImageId?: Types.ObjectId;
 
   @Prop({
+    type: String,
     enum: ImageType,
     default: ImageType.ORIGINAL,
     index: true,
@@ -35,12 +36,13 @@ export class Image {
 
   @Prop({
     required: true,
-    index: true,
+    trim: true,
   })
   originalName: string;
 
   @Prop({
     required: true,
+    trim: true,
   })
   filename: string;
 
@@ -56,20 +58,24 @@ export class Image {
 
   @Prop({
     required: true,
+    min: 0,
   })
   size: number;
 
   @Prop({
     required: true,
+    min: 0,
   })
   width: number;
 
   @Prop({
     required: true,
+    min: 0,
   })
   height: number;
 
   @Prop({
+    type: String,
     enum: ImageStatus,
     default: ImageStatus.ACTIVE,
     index: true,
@@ -79,11 +85,13 @@ export class Image {
   @Prop({
     required: true,
     unique: true,
+    trim: true,
   })
   storageKey: string;
 
   @Prop({
     required: true,
+    trim: true,
   })
   url: string;
 
@@ -108,23 +116,11 @@ export const ImageSchema = SchemaFactory.createForClass(Image);
 
 /*
 |--------------------------------------------------------------------------
-| Indexes
+| Compound Indexes Only
 |--------------------------------------------------------------------------
 */
 
 ImageSchema.index({
   createdBy: 1,
   createdAt: -1,
-});
-
-ImageSchema.index({
-  imageType: 1,
-});
-
-ImageSchema.index({
-  parentImageId: 1,
-});
-
-ImageSchema.index({
-  status: 1,
 });
