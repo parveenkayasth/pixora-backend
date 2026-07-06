@@ -1,0 +1,8 @@
+export enum JobStatus {
+    PENDING = 'PENDING',
+    QUEUED = 'QUEUED',
+    PROCESSING = 'PROCESSING',
+    COMPLETED = 'COMPLETED',
+    FAILED = 'FAILED',
+    CANCELLED = 'CANCELLED',
+  }
